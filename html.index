@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alzheimer's Disease | Mind & Memory</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F3EE; --warm-white: #FDFAF6; --deep-sage: #3D5A47; --sage: #6B8F71;
+    --light-sage: #B8D0BC; --terracotta: #C07A5A; --charcoal: #2C2C2C;
+    --mid-grey: #6B6B6B; --light-grey: #E8E4DF; --africa: #C07A5A; --global: #3D5A47;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--charcoal); }
+
+  nav { position: fixed; top: 0; width: 100%; z-index: 100; padding: 1.2rem 5%; display: flex; justify-content: space-between; align-items: center; background: rgba(247,243,238,0.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--light-grey); }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 600; color: var(--deep-sage); text-decoration: none; }
+  .nav-logo span { color: var(--terracotta); font-style: italic; }
+  .nav-back { font-size: 0.78rem; color: var(--mid-grey); text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; display: flex; align-items: center; gap: 0.5rem; transition: color 0.3s; }
+  .nav-back:hover { color: var(--deep-sage); }
+
+  /* HERO */
+  .topic-hero { background: linear-gradient(135deg, var(--charcoal) 0%, #3a3a3a 100%); color: white; padding: 10rem 7% 5rem; position: relative; overflow: hidden; }
+  .topic-hero::before { content: '🧠'; position: absolute; right: 7%; top: 50%; transform: translateY(-50%); font-size: 12rem; opacity: 0.06; }
+  .breadcrumb { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 1.5rem; }
+  .breadcrumb a { color: var(--light-sage); text-decoration: none; }
+  .topic-tag-pill { display: inline-block; background: rgba(61,90,71,0.4); border: 1px solid var(--light-sage); color: var(--light-sage); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.3rem 0.9rem; border-radius: 2px; margin-bottom: 1.5rem; }
+  .topic-hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 300; line-height: 1.1; margin-bottom: 1.5rem; }
+  .topic-hero h1 em { font-style: italic; color: var(--light-sage); }
+  .topic-hero p { font-size: 1rem; line-height: 1.8; color: rgba(255,255,255,0.65); max-width: 620px; margin-bottom: 2rem; }
+  .hero-stats { display: flex; gap: 2.5rem; flex-wrap: wrap; margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(255,255,255,0.1); }
+  .hero-stat .num { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 600; color: var(--light-sage); display: block; line-height: 1; }
+  .hero-stat .label { font-size: 0.72rem; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.3rem; }
+
+  /* CONTENT */
+  .content-wrap { max-width: 1100px; margin: 0 auto; padding: 5rem 7%; }
+  .section-tag { font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.8rem; }
+  .section-tag::before { content: ''; display: block; width: 1.5rem; height: 1px; background: var(--terracotta); }
+  h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 300; line-height: 1.2; margin-bottom: 1.5rem; }
+  h2 em { font-style: italic; color: var(--deep-sage); }
+  .lead { font-size: 1rem; line-height: 1.85; color: var(--mid-grey); margin-bottom: 2rem; }
+  p { font-size: 0.92rem; line-height: 1.85; color: var(--mid-grey); margin-bottom: 1.2rem; }
+
+  /* DUAL CONTEXT */
+  .dual-context { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 3rem 0; border-radius: 6px; overflow: hidden; }
+  .context-panel { padding: 3rem 2.5rem; }
+  .context-panel.africa { background: rgba(192,122,90,0.08); border: 1px solid rgba(192,122,90,0.2); border-right: none; }
+  .context-panel.global { background: rgba(61,90,71,0.06); border: 1px solid rgba(61,90,71,0.15); }
+  .context-label { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.6rem; }
+  .context-label.africa-label { color: var(--terracotta); }
+  .context-label.global-label { color: var(--deep-sage); }
+  .context-label::before { content: ''; display: block; width: 1rem; height: 2px; }
+  .africa-label::before { background: var(--terracotta); }
+  .global-label::before { background: var(--deep-sage); }
+  .context-panel h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem; }
+  .context-panel.africa h3 { color: var(--terracotta); }
+  .context-panel.global h3 { color: var(--deep-sage); }
+  .context-panel p { font-size: 0.88rem; }
+  .context-panel ul { list-style: none; margin-top: 1rem; }
+  .context-panel ul li { font-size: 0.87rem; color: var(--mid-grey); padding: 0.5rem 0; border-bottom: 1px solid rgba(0,0,0,0.05); display: flex; gap: 0.7rem; line-height: 1.5; }
+  .context-panel ul li::before { content: '◆'; font-size: 0.45rem; flex-shrink: 0; margin-top: 0.45rem; }
+  .africa ul li::before { color: var(--terracotta); }
+  .global ul li::before { color: var(--deep-sage); }
+
+  /* STAGES */
+  .stages { margin: 3rem 0; }
+  .stage-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; }
+  .stage-card { background: white; border-radius: 6px; padding: 2rem 1.5rem; border-top: 3px solid var(--deep-sage); }
+  .stage-num { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 600; color: var(--light-grey); line-height: 1; margin-bottom: 0.5rem; }
+  .stage-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 600; margin-bottom: 0.8rem; color: var(--charcoal); }
+  .stage-card p { font-size: 0.83rem; }
+
+  /* CALLOUT */
+  .callout { background: var(--deep-sage); color: white; border-radius: 6px; padding: 2.5rem 2.5rem; margin: 3rem 0; }
+  .callout h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 300; margin-bottom: 1rem; }
+  .callout p { color: var(--light-sage); font-size: 0.9rem; line-height: 1.8; margin-bottom: 0; }
+
+  /* RISK FACTORS */
+  .risk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 2rem; }
+  .risk-card { background: white; border-radius: 4px; padding: 1.5rem; border-left: 3px solid var(--terracotta); }
+  .risk-card.modifiable { border-left-color: var(--deep-sage); }
+  .risk-type { font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 0.5rem; }
+  .risk-card.modifiable .risk-type { color: var(--deep-sage); }
+  .risk-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 600; margin-bottom: 0.4rem; }
+  .risk-card p { font-size: 0.8rem; }
+
+  /* NAV TOPICS */
+  .topic-nav { background: var(--warm-white); border-top: 1px solid var(--light-grey); padding: 3rem 7%; }
+  .topic-nav h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 300; margin-bottom: 1.5rem; color: var(--charcoal); }
+  .topic-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .topic-link { padding: 0.7rem 1.2rem; border: 1px solid var(--light-grey); border-radius: 3px; text-decoration: none; color: var(--mid-grey); font-size: 0.82rem; transition: all 0.3s; background: white; }
+  .topic-link:hover { border-color: var(--deep-sage); color: var(--deep-sage); }
+  .topic-link.active { background: var(--deep-sage); color: white; border-color: var(--deep-sage); }
+
+  footer { background: var(--charcoal); color: rgba(255,255,255,0.5); padding: 2.5rem 7%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 0.78rem; }
+  footer a { color: rgba(255,255,255,0.4); text-decoration: none; }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: white; }
+
+  .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    .dual-context { grid-template-columns: 1fr; }
+    .context-panel.africa { border-right: 1px solid rgba(192,122,90,0.2); border-bottom: none; }
+    .stage-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html" class="nav-logo">Mind <span>&</span> Memory</a>
+  <a href="../index.html#topics" class="nav-back">← Back to Topics</a>
+</nav>
+
+<div class="topic-hero">
+  <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#topics">Topics</a> / Alzheimer's Disease</div>
+  <div class="topic-tag-pill">Core Topic</div>
+  <h1>Alzheimer's <em>Disease</em></h1>
+  <p>The most common form of dementia — affecting memory, thinking, and behaviour progressively. Understanding it is the first step toward compassionate, informed care.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><span class="num">55M+</span><span class="label">People with dementia globally</span></div>
+    <div class="hero-stat"><span class="num">60–70%</span><span class="label">Of cases are Alzheimer's</span></div>
+    <div class="hero-stat"><span class="num">3.4M</span><span class="label">Estimated cases in Africa (2015)</span></div>
+    <div class="hero-stat"><span class="num">2050</span><span class="label">Cases expected to triple worldwide</span></div>
+  </div>
+</div>
+
+<div class="content-wrap">
+
+  <div class="fade-up">
+    <div class="section-tag">Overview</div>
+    <h2>What Is <em>Alzheimer's Disease?</em></h2>
+    <p class="lead">Alzheimer's disease is a progressive neurological disorder that causes the brain to shrink (atrophy) and brain cells to die. It is the most common cause of dementia — a continuous decline in thinking, behavioural, and social skills that affects a person's ability to function independently.</p>
+    <p>The disease is named after Dr. Alois Alzheimer, who first described it in 1906. It is characterised by the buildup of amyloid plaques and tau tangles in the brain, which disrupt communication between neurons and eventually cause cell death. There is currently no cure, but treatments can slow progression and significantly improve quality of life.</p>
+  </div>
+
+  <!-- DUAL CONTEXT -->
+  <div class="fade-up">
+    <div class="section-tag" style="margin-top:3rem;">Africa & Global Perspectives</div>
+    <h2>The <em>African Context</em> vs. Global Picture</h2>
+    <div class="dual-context">
+      <div class="context-panel africa">
+        <div class="context-label africa-label">🌍 In Africa</div>
+        <h3>A Growing, Invisible Crisis</h3>
+        <p>Alzheimer's and dementia are severely underdiagnosed across sub-Saharan Africa and the wider continent. Cultural beliefs often attribute memory loss to witchcraft, spiritual punishment, or "normal old age," delaying diagnosis and care-seeking.</p>
+        <ul>
+          <li>Africa is projected to see the largest percentage increase in dementia cases by 2050 — up to 300% in some regions</li>
+          <li>Less than 10% of people with dementia in Africa receive any formal diagnosis</li>
+          <li>Stigma remains a critical barrier — families often hide loved ones with dementia out of shame</li>
+          <li>Ghana, Nigeria, South Africa, and Ethiopia are beginning to build national dementia awareness frameworks</li>
+          <li>Vascular risk factors — hypertension and diabetes — are rising rapidly in Africa, fuelling dementia rates</li>
+          <li>Most care is provided informally by female family members with no training or support</li>
+          <li>Very few sub-Saharan countries have geriatric psychiatry specialists or dementia care pathways</li>
+        </ul>
+      </div>
+      <div class="context-panel global">
+        <div class="context-label global-label">🌐 Globally</div>
+        <h3>The World's Costliest Disease</h3>
+        <p>Globally, dementia costs an estimated $1.3 trillion USD per year — more than cancer or cardiovascular disease combined. High-income countries have well-developed care systems, but even they are under enormous pressure.</p>
+        <ul>
+          <li>Every 3 seconds, someone in the world develops dementia</li>
+          <li>Two-thirds of people with dementia live in low- and middle-income countries</li>
+          <li>Women are disproportionately affected — both as patients and as caregivers</li>
+          <li>The WHO has made dementia a public health priority since 2012</li>
+          <li>New FDA-approved treatments (lecanemab, donanemab) show promise in early-stage Alzheimer's</li>
+          <li>Wealthier nations invest heavily in biomarker screening, brain imaging, and clinical trials</li>
+          <li>Even in high-income countries, racial and ethnic minorities receive later diagnosis and less care</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGES -->
+  <div class="stages fade-up">
+    <div class="section-tag">Disease Progression</div>
+    <h2>The Three <em>Stages of Alzheimer's</em></h2>
+    <div class="stage-grid">
+      <div class="stage-card">
+        <div class="stage-num">01</div>
+        <h4>Early Stage (Mild)</h4>
+        <p>Memory lapses begin — misplacing objects, forgetting recent conversations, struggling to find words. The person is still largely independent but may notice changes. This is the optimal time for diagnosis and intervention.</p>
+      </div>
+      <div class="stage-card" style="border-top-color:var(--terracotta);">
+        <div class="stage-num">02</div>
+        <h4>Middle Stage (Moderate)</h4>
+        <p>Memory loss worsens. Confusion about dates, places, and people increases. Personality changes and behavioural symptoms (agitation, wandering) emerge. Daily activities require more support. This is typically the longest stage.</p>
+      </div>
+      <div class="stage-card" style="border-top-color:var(--charcoal);">
+        <div class="stage-num">03</div>
+        <h4>Late Stage (Severe)</h4>
+        <p>The person loses the ability to communicate verbally, recognise loved ones, and perform basic functions. Full-time care is required. Physical complications — infections, swallowing difficulties — become life-threatening.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RISK FACTORS -->
+  <div class="fade-up" style="margin-top:3rem;">
+    <div class="section-tag">Risk Factors</div>
+    <h2>What <em>Increases the Risk?</em></h2>
+    <p>Risk factors fall into two categories: those you cannot change, and those you can influence. In Africa, modifiable risk factors are particularly important because lifestyle-related conditions like hypertension and diabetes are rising sharply.</p>
+    <div class="risk-grid">
+      <div class="risk-card"><div class="risk-type">Non-Modifiable</div><h4>Age</h4><p>The biggest risk factor. Risk doubles every 5 years after age 65.</p></div>
+      <div class="risk-card"><div class="risk-type">Non-Modifiable</div><h4>Genetics (APOE-e4)</h4><p>Carrying the APOE-e4 gene variant increases risk significantly, though it is not deterministic.</p></div>
+      <div class="risk-card"><div class="risk-type">Non-Modifiable</div><h4>Family History</div><h4></h4><p>Having a first-degree relative with Alzheimer's raises your risk 2–3 times.</p></div>
+      <div class="risk-card modifiable"><div class="risk-type">Modifiable ✓</div><h4>Hypertension</h4><p>High blood pressure — extremely prevalent in Africa — is strongly linked to dementia risk.</p></div>
+      <div class="risk-card modifiable"><div class="risk-type">Modifiable ✓</div><h4>Physical Inactivity</h4><p>Sedentary lifestyles increase risk. Regular exercise reduces it by up to 35%.</p></div>
+      <div class="risk-card modifiable"><div class="risk-type">Modifiable ✓</div><h4>Low Education</h4><p>Limited formal education reduces cognitive reserve. A key factor in many African contexts.</p></div>
+      <div class="risk-card modifiable"><div class="risk-type">Modifiable ✓</div><h4>Social Isolation</h4><p>Loneliness is one of the most underappreciated dementia risk factors.</p></div>
+      <div class="risk-card modifiable"><div class="risk-type">Modifiable ✓</div><h4>Depression</h4><p>Untreated depression in mid-life significantly increases later dementia risk.</p></div>
+    </div>
+  </div>
+
+  <div class="callout fade-up">
+    <h3>A Word on Stigma in Africa</h3>
+    <p>In many African communities, dementia is not understood as a medical condition. Symptoms are frequently attributed to ancestral spirits, witchcraft, or divine punishment. This leads to delayed help-seeking, harmful traditional remedies, and enormous suffering for both patients and families. Breaking this stigma — through community education and culturally sensitive communication — is one of the most urgent priorities in African gerontology. Nanteer-Oteng's work directly addresses this gap.</p>
+  </div>
+
+  <!-- TREATMENT -->
+  <div class="fade-up">
+    <div class="section-tag">Treatment & Care</div>
+    <h2>What Can Be <em>Done?</em></h2>
+    <p>While there is currently no cure for Alzheimer's disease, a combination of medical, psychological, and social interventions can meaningfully slow progression and improve quality of life — for both the person with dementia and their family.</p>
+    <div class="dual-context" style="margin-top:2rem;">
+      <div class="context-panel africa">
+        <div class="context-label africa-label">🌍 In Africa</div>
+        <h3>Practical Realities</h3>
+        <ul>
+          <li>Access to specialist neurologists and psychiatrists is extremely limited</li>
+          <li>Community health workers and family education programmes are the most scalable intervention</li>
+          <li>Traditional healers play a role — integrating them into care pathways is being explored</li>
+          <li>Mobile health technologies are emerging as a tool for early screening in rural areas</li>
+          <li>Caregiver training programmes (like REACH Africa) are showing promising results</li>
+        </ul>
+      </div>
+      <div class="context-panel global">
+        <div class="context-label global-label">🌐 Globally</div>
+        <h3>Available Interventions</h3>
+        <ul>
+          <li>Cholinesterase inhibitors (donepezil, rivastigmine) manage symptoms in mild-moderate stages</li>
+          <li>New disease-modifying drugs (lecanemab) target amyloid plaques in early stages</li>
+          <li>Cognitive stimulation therapy improves memory and quality of life</li>
+          <li>Caregiver support groups and respite care reduce burnout</li>
+          <li>Person-centred dementia care frameworks are now the global standard of care</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- TOPIC NAVIGATION -->
+<div class="topic-nav">
+  <h3>Explore Other Topics</h3>
+  <div class="topic-links">
+    <a href="alzheimers.html" class="topic-link active">🧠 Alzheimer's Disease</a>
+    <a href="other-dementias.html" class="topic-link">🔄 Other Dementias</a>
+    <a href="depression.html" class="topic-link">💙 Depression</a>
+    <a href="anxiety-loneliness.html" class="topic-link">😰 Anxiety & Loneliness</a>
+    <a href="caregiver-support.html" class="topic-link">🤝 Caregiver Support</a>
+    <a href="retirement.html" class="topic-link">🌅 Retirement</a>
+    <a href="brain-health.html" class="topic-link">🌿 Brain Health</a>
+    <a href="healthy-ageing.html" class="topic-link">✨ Healthy Ageing</a>
+  </div>
+</div>
+
+<footer>
+  <span class="footer-logo">Mind & Memory</span>
+  <span>© 2025 Nanteer-Oteng Eric · For educational purposes only.</span>
+  <a href="../index.html">← Return to Homepage</a>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }), {threshold:0.08});
+  document.querySelectorAll('.fade-up').forEach(e => obs.observe(e));
+</script>
+</body>
+</html>
